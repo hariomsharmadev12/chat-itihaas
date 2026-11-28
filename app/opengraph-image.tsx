@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { Brand, HEAD, OG_SIZE, OgBubble, OgFrame, Pill, ogOptions } from "@/lib/og";
+import { Brand, ogLogo, HEAD, OG_SIZE, OgBubble, OgFrame, Pill, ogOptions } from "@/lib/og";
 
 // Home page ka link share karo toh ye preview
 export const alt = "Chat Itihaas: History, as a group chat";
@@ -12,7 +12,7 @@ export default async function Image() {
       <OgFrame>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 600, paddingRight: 40 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-            <Brand />
+            <Brand logo={await ogLogo()} />
             <div style={{ display: "flex", flexDirection: "column", color: "#ffffff", fontSize: 76, ...HEAD, lineHeight: 1.02 }}>
               <span>History, as a</span>
               <span style={{ color: "#ffb347" }}>group chat</span>

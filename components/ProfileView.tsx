@@ -2,6 +2,7 @@
 
 import { RecoveryCard } from "./Recovery";
 import { PushToggle } from "./Push";
+import { openTour } from "./Welcome";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -586,6 +587,9 @@ function EditProfile({ profile, onSaved }: { profile: Profile; onSaved: () => vo
       </button>
       <RecoveryCard />
       <PushToggle />
+      <button type="button" onClick={openTour} className="min-h-11 rounded-xl bg-white/5 px-4 text-left text-sm font-semibold ring-1 ring-white/10 hover:bg-white/10">
+        ❓ {tt("App kaise chalaye? Tour dobara dekho", "How to use the app? Watch the tour again", "ऐप कैसे चलाएँ? टूर दोबारा देखो")}
+      </button>
     </div>
   );
 }

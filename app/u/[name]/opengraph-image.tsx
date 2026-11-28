@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { Brand, HEAD, OG_SIZE, OgFrame, Pill, clip, ogOptions } from "@/lib/og";
+import { Brand, ogLogo, HEAD, OG_SIZE, OgFrame, Pill, clip, ogOptions } from "@/lib/og";
 import { stripEmoji } from "@/lib/chats";
 import { getCreatorProfile } from "@/lib/store";
 
@@ -20,7 +20,7 @@ export default async function Image({ params }: { params: Promise<{ name: string
     (
       <OgFrame>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <Brand />
+          <Brand logo={await ogLogo()} />
           <div style={{ display: "flex", alignItems: "center", gap: 44 }}>
             <div style={{ display: "flex", padding: 8, borderRadius: 999, backgroundImage: "linear-gradient(45deg, #feda75, #d62976, #962fbf)" }}>
               <div style={{ width: 200, height: 200, borderRadius: 999, border: "8px solid #120c16", background: p?.color || "#d48a1e", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 84, ...HEAD }}>

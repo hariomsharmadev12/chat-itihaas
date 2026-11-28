@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useActivityDot } from "./activityDot";
-import { L, LangSelect, LangToggle } from "./lang";
+import { L, LangSelect, LangToggle, pick, useLang } from "./lang";
+import Logo from "./Logo";
+import { openTour } from "./Welcome";
 import { useStreak } from "./streak";
 
 // Phone ke neeche wale tabs: do hisse (📜 Facts, 👥 Logon ke) + Banao + Profile
@@ -29,6 +31,22 @@ const sideTabs = [
   tabs[4],
 ];
 
+// 👋 Tour har tab pe jaake samjhata hai (components/Welcome.tsx)
+const TOUR_KEYS: Record<string, string> = {
+  "/": "home",
+  "/search": "search",
+  "/facts": "facts",
+  "/exam": "exam",
+  "/swipe": "reels",
+  "/baat": "talk",
+  "/timeline": "timeline",
+  "/banao": "create",
+  "/challenge": "challenge",
+  "/top": "top",
+  "/log": "community",
+  "/profile": "profile",
+};
+
 function active(pathname: string) {
   return {
     pathname,
@@ -51,9 +69,7 @@ export function SidebarView({ pathname }: { pathname: string }) {
   return (
     <aside className="no-scrollbar sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-x-hidden overflow-y-auto border-r border-gold/25 bg-gradient-to-b from-[#191120] to-night px-5 py-7 lg:flex">
       <Link href="/" className="flex items-center gap-3">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ffcf6b] to-gold-deep text-[#2a1606] shadow-[0_6px_18px_rgb(242_150_40/0.35)]">
-          <ChatIcon />
-        </span>
+        <Logo size={52} className="rounded-[14px] shadow-[0_6px_18px_rgb(242_150_40/0.35)]" />
         <span>
           <span className="block font-display text-[26px] leading-none font-extrabold text-gold">Chat Itihaas</span>
           <span className="text-xs text-dusk">
@@ -63,7 +79,9 @@ export function SidebarView({ pathname }: { pathname: string }) {
       </Link>
 
       <div className="-mt-3 flex items-center gap-2">
-        <LangToggle />
+        <span data-tour="lang" className="rounded-full">
+          <LangToggle />
+        </span>
         <StreakPill />
       </div>
 
@@ -74,6 +92,7 @@ export function SidebarView({ pathname }: { pathname: string }) {
             <Link
               key={href}
               href={href}
+              data-tour={TOUR_KEYS[href]}
               aria-current={on ? "page" : undefined}
               className={`flex min-h-11 items-center gap-3 rounded-2xl border px-4 font-medium transition ${
                 on
@@ -90,6 +109,10 @@ export function SidebarView({ pathname }: { pathname: string }) {
           );
         })}
       </nav>
+
+      <button type="button" onClick={openTour} className="relative z-10 -mt-3 self-start rounded-lg px-4 py-1 text-sm text-dusk hover:bg-white/5 hover:text-white">
+        ❓ <L hi="App kaise chalaye?" en="How to use the app?" hd="ऐप कैसे चलाएँ?" />
+      </button>
 
       {/* Quote card, sunehri diamond corners ke saath */}
       <figure className="relative mt-auto mb-36 [@media(max-height:980px)]:hidden rounded-md border border-gold/30 bg-gold/[0.04] px-4 pt-6 pb-7">
@@ -142,6 +165,7 @@ export function SidebarView({ pathname }: { pathname: string }) {
 // Phone pe: neeche wala tab bar
 export function BottomNavView({ pathname }: { pathname: string }) {
   const { isActive } = active(pathname);
+  const lang = useLang();
   if (pathname.startsWith("/chat/") || /^\/baat\/[^/]+/.test(pathname)) return null;
 
   return (
@@ -149,13 +173,25 @@ export function BottomNavView({ pathname }: { pathname: string }) {
       {/* Phone: upar right mein bhasha badlo (Reels mein jagah nahi, wahan nahi) */}
       {!pathname.startsWith("/swipe") && (
         <div className="fixed top-[max(env(safe-area-inset-top),10px)] right-3 z-30 flex items-center gap-2 lg:hidden">
+          {/* ❓ Tour dobara (phone pe yahi jagah) */}
+          <button
+            type="button"
+            onClick={openTour}
+            aria-label={pick(lang, "App kaise chalaye?", "How to use the app?", "ऐप कैसे चलाएँ?")}
+            title={pick(lang, "App kaise chalaye?", "How to use the app?", "ऐप कैसे चलाएँ?")}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-night/80 text-[15px] font-bold text-gold ring-1 ring-white/15 backdrop-blur"
+          >
+            ?
+          </button>
           {!pathname.startsWith("/search") && (
-            <Link href="/search" aria-label="Search" className="flex h-9 w-9 items-center justify-center rounded-full bg-night/80 ring-1 ring-white/15 backdrop-blur">
+            <Link href="/search" aria-label="Search" data-tour="search" className="flex h-9 w-9 items-center justify-center rounded-full bg-night/80 ring-1 ring-white/15 backdrop-blur">
               <SearchIcon />
             </Link>
           )}
           <StreakPill />
-          <LangSelect />
+          <span data-tour="lang" className="rounded-full">
+            <LangSelect />
+          </span>
         </div>
       )}
       <div className="h-20 lg:hidden" aria-hidden />
@@ -169,6 +205,7 @@ export function BottomNavView({ pathname }: { pathname: string }) {
             <Link
               key={href}
               href={href}
+              data-tour={TOUR_KEYS[href]}
               aria-current={on ? "page" : undefined}
               className={`flex min-h-12 flex-col items-center justify-center gap-1 text-[11px] ${on ? "font-semibold text-gold" : "text-dusk"}`}
             >
@@ -191,14 +228,6 @@ export function BottomNavView({ pathname }: { pathname: string }) {
   );
 }
 
-function ChatIcon() {
-  return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z" />
-      <path d="M9 9.5h6M9 13h4" />
-    </svg>
-  );
-}
 function HomeIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

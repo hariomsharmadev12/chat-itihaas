@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { CHARACTERS, characterById } from "@/lib/characters";
-import { Brand, HEAD, OG_SIZE, OgBubble, OgFrame, Pill, ogOptions } from "@/lib/og";
+import { Brand, ogLogo, HEAD, OG_SIZE, OgBubble, OgFrame, Pill, ogOptions } from "@/lib/og";
 
 export const alt = "Talk to history on Chat Itihaas";
 export const size = OG_SIZE;
@@ -18,7 +18,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       <OgFrame>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 560, paddingRight: 40 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-            <Brand />
+            <Brand logo={await ogLogo()} />
             <div style={{ display: "flex", flexDirection: "column", color: "#fff", fontSize: 66, ...HEAD, lineHeight: 1.05 }}>
               <span>Chat with</span>
               <span style={{ color: "#ffb347" }}>{c.name}</span>

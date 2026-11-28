@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { memberOf, seedChats, stripEmoji } from "@/lib/chats";
-import { Brand, HEAD, OG_SIZE, OgBubble, OgFrame, Pill, clip, ogOptions } from "@/lib/og";
+import { Brand, ogLogo, HEAD, OG_SIZE, OgBubble, OgFrame, Pill, clip, ogOptions } from "@/lib/og";
 import { getAllChats, getChatBySlug } from "@/lib/store";
 
 // Jab koi chat ka link WhatsApp/Insta pe bhejta hai, toh yahi image preview mein dikhti hai
@@ -22,7 +22,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       <OgFrame>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 470, paddingRight: 40 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            <Brand />
+            <Brand logo={await ogLogo()} />
             <div style={{ color: "#ffffff", fontSize: 56, ...HEAD, lineHeight: 1.05 }}>{clip(stripEmoji(chat.group), 48)}</div>
             <div style={{ color: "#e7d8c6", fontSize: 28, lineHeight: 1.3 }}>{clip(stripEmoji(chat.hook), 90)}</div>
             <div style={{ display: "flex", gap: 10 }}>

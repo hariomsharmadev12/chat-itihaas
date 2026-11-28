@@ -42,12 +42,18 @@ export function OgFrame({ children }: { children: ReactNode }) {
   );
 }
 
-export function Brand() {
+let logoCache: string | undefined;
+// public/icons/icon-192.png -> data URL (preview image ke andar logo)
+export async function ogLogo() {
+  logoCache ??= `data:image/png;base64,${(await readFile(join(process.cwd(), "public/icons/icon-192.png"))).toString("base64")}`;
+  return logoCache;
+}
+
+export function Brand({ logo }: { logo: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-      <div style={{ width: 52, height: 52, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", backgroundImage: "linear-gradient(135deg, #ffcf6b, #d48a1e)", color: "#2a1606", fontSize: 30, ...HEAD }}>
-        C
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={logo} width={58} height={58} alt="" style={{ borderRadius: 14 }} />
       <div style={{ color: "#f2b544", fontSize: 36, ...HEAD }}>Chat Itihaas</div>
     </div>
   );

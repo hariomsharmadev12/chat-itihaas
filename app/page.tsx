@@ -8,6 +8,7 @@ import { ChallengeSlide, CommunitySlide, CreateSlide, FactSlide, IntroSlide, Ree
 import { CHARACTERS } from "@/lib/characters";
 import HeroSunset from "@/components/HeroSunset";
 import { L } from "@/components/lang";
+import Logo from "@/components/Logo";
 import NewToday from "@/components/NewToday";
 import OnThisDay from "@/components/OnThisDay";
 import { PushPrompt } from "@/components/Push";
@@ -36,7 +37,11 @@ export default async function Home() {
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(180deg,rgb(18_12_22/0.15)_0px,rgb(18_12_22/0.55)_110px,#120c16_230px)] lg:bg-[linear-gradient(90deg,rgb(18_12_22/0.9)_0%,rgb(18_12_22/0.65)_38%,transparent_60%),linear-gradient(0deg,rgb(18_12_22/0.55),transparent_35%)]"
         />
-        <p className="absolute top-[max(env(safe-area-inset-top),14px)] left-4 z-10 font-display text-lg font-extrabold text-gold lg:hidden">Chat Itihaas</p>
+        <p className="absolute top-[max(env(safe-area-inset-top),10px)] left-4 z-10 flex items-center gap-2 font-display text-lg font-extrabold text-gold lg:hidden">
+          <Logo size={34} className="rounded-[10px]" />
+          {/* Chhote phone pe sirf logo, taaki upar ke buttons se na takraye */}
+          <span className="max-[379px]:sr-only">Chat Itihaas</span>
+        </p>
         <div className="relative">
           <HeroSlider
             labels={[

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Aurora from "@/components/Aurora";
 import { Suspense } from "react";
 import StreakToast from "@/components/StreakToast";
+import Welcome from "@/components/Welcome";
 import { BottomNav, BottomNavView, Sidebar, SidebarView } from "@/components/Nav";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
@@ -26,7 +27,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   applicationName: "Chat Itihaas",
   appleWebApp: { capable: true, title: "Chat Itihaas", statusBarStyle: "black-translucent" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
+  icons: {
+    icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
@@ -51,6 +59,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Phone: upar content, neeche tab bar. Laptop (lg): left mein sidebar, right mein content */}
         <Aurora />
         <StreakToast />
+        {/* 👋 Naye user ka tour (sirf pehli baar) */}
+        <Suspense fallback={null}>
+          <Welcome />
+        </Suspense>
         <div className="flex min-h-dvh">
           <Suspense fallback={<SidebarView pathname="" />}>
             <Sidebar />

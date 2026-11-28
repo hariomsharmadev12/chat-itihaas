@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { NamePicker } from "./ChatEditor";
 import { L } from "./lang";
 import { RestoreForm } from "./Recovery";
+import { openTour } from "./Welcome";
 
 // Profile tab, jab abhi @naam nahi bana
 export default function ProfileOnboard() {
@@ -23,6 +24,9 @@ export default function ProfileOnboard() {
       </div>
       <NamePicker onDone={() => router.refresh()} />
       <RestoreForm />
+      <button type="button" onClick={openTour} className="mx-auto text-sm text-dusk underline-offset-4 hover:text-white hover:underline">
+        ❓ <L hi="App kaise chalaye? Tour dekho" en="How to use the app? Take the tour" hd="ऐप कैसे चलाएँ? टूर देखो" />
+      </button>
     </main>
   );
 }
